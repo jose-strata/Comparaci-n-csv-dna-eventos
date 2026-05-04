@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Informe comparación DNA CSV</title>
+  <style>
+    :root { --ok:#0d7d4d; --bad:#b42318; --muted:#5c5c5c; --bg:#f6f7fb; --card:#fff; }
+    body { font-family: system-ui, Segoe UI, Roboto, sans-serif; background: var(--bg); color:#1a1a1a; margin:0; padding:24px; }
+    h1 { font-size:1.35rem; margin:0 0 8px; }
+    .sub { color: var(--muted); font-size:0.95rem; margin-bottom:24px; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+    .card { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+    .ok { background:#d1fae5; color: var(--ok); }
+    .bad { background:#fee4e2; color: var(--bad); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:8px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e8e8ef; vertical-align:top; }
+    th { background:#f0f2fa; font-weight:600; }
+    code { font-size:0.82rem; background:#eef1f8; padding:2px 6px; border-radius:4px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size:0.78rem; white-space:pre-wrap; word-break:break-all; }
+    .progress-wrap { margin-top:12px; height:28px; overflow:hidden; border-radius:999px; background:#fee4e2; display:flex; border:1px solid #e8e8ef; }
+    .progress-ok { background:#12b76a; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; min-width:0; transition:width .2s ease; }
+    .progress-bad { background:#f04438; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; min-width:0; }
+    .legend { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; font-size:.9rem; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:999px; margin-right:6px; }
+    footer { margin-top:28px; font-size:0.8rem; color:var(--muted); }
+    </style>
+</head>
+<body>
+  <h1>Informe de comparación DNA (CSV)</h1>
+  <p class="sub">Generado: 2026-04-30T17:20:19 · <span class="badge bad">HAY DIFERENCIAS</span></p>
+  <p class="sub">Original (referencia): <code>db-analytics-prod-lf.dna_prepaid_cwc</code><br/>
+     Copia a validar: <code>strata_dw.final_dna_correct_types</code></p>
+  <p class="sub">Archivos:<br/>Original: <code>C:\Users\Usuario\Desktop\Dna-csv-comparacion\cwc_ev_adjustment_20260425.csv</code><br/>Copia: <code>C:\Users\Usuario\Desktop\Dna-csv-comparacion\final_adjustment_20260425.csv</code></p>
+  <p class="sub">Columnas excluidas de la comparación: <code>month</code></p><p class="sub">Comparación por clave: <code>customerid</code></p>
+
+  
+    <div class="grid">
+      <div class="card"><strong>Filas de datos</strong><br/>Original: <code>144,350</code><br/>Copia: <code>131,162</code><br/><span class="sub">Clientes únicos (distintos customerid): original 90,079 · copia 78,099</span></div>
+      <div class="card"><strong>Cabeceras</strong><br/>Iguales</div>
+      <div class="card"><strong>Modo</strong><br/><code>por_clave</code><br/><span class="sub">Por cliente (<code>customerid</code>): mismas filas por ID en ambos archivos (orden de filas irrelevante).</span></div>
+    </div>
+    
+  
+    <div class="card" style="margin-top:16px">
+      <h2 style="margin-top:0">Coincidencia</h2>
+      <p class="sub">Base del grafico: 90,079 clientes (customerid). Coinciden: <strong>38,312</strong> (42.53%). No coinciden: <strong>51,767</strong> (57.47%).</p>
+      <div class="progress-wrap" aria-label="Porcentaje de coincidencia">
+        <div class="progress-ok" style="width:42.5316%">42.5%</div>
+        <div class="progress-bad" style="width:57.4684%">57.5%</div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:#12b76a"></span>Coincidencia</span>
+        <span><span class="dot" style="background:#f04438"></span>No coincidencia</span>
+      </div>
+    </div>
+    
+  
+    <div class="card" style="margin-top:16px">
+      <strong>Filas con distinto número de columnas que la cabecera</strong><br/>
+      Original: <code>0</code> ·
+      Copia: <code>0</code>
+    </div>
+    
+  
+  
+        <h2>Por columna clave (cliente)</h2>
+        <div class="card">
+          <p>Clientes solo en original: <strong>11,980</strong></p>
+          <p>Clientes solo en copia: <strong>0</strong></p>
+          <p>Clientes en ambos pero distintos datos (multiset de filas): <strong>39,787</strong></p>
+          <p class="sub">Muestras (máx. 200 IDs cada lista):</p>
+          <p class="mono">Solo original: 12462321070, 12462322522, 12462323056, 12462324297, 12462324393, 12462325461, 12462325874, 12462327599, 12462328135, 12462339076, 12462342260, 12462350585, 12462351020, 12462352016, 12462353064, 12462353745, 12462355812, 12462356007, 12462356338, 12462357059, 12462357640, 12462359816, 12462361397, 12462363509, 12462364360, 12462365790, 12462366895, 12462367517, 12462368969, 12462370122, 12462370135, 12462370159, 12462371228, 12462371249, 12462371556, 12462371624, 12462372512, 12462372575, 12462373123, 12462373139</p>
+          <p class="mono">Solo copia: —</p>
+          <p class="mono">Mismo ID, datos distintos: 12462319413, 12462321606, 12462321947, 12462322475, 12462322841, 12462323085, 12462323901, 12462324019, 12462324762, 12462324805, 12462324960, 12462325317, 12462325752, 12462325808, 12462326184, 12462326278, 12462326319, 12462326437, 12462326748, 12462326982, 12462328438, 12462329369, 12462329811, 12462332590, 12462350150, 12462350239, 12462350255, 12462350449, 12462350761, 12462350779, 12462350850, 12462351030, 12462351476, 12462351495, 12462351539, 12462352045, 12462352081, 12462352175, 12462352281, 12462352283</p>
+        </div>
+        
+            <div class="card">
+              <h3 style="margin-top:0">Columnas distintas por cliente (muestra)</h3>
+              <p class="sub">Se muestran valores de ejemplo para los primeros clientes con datos distintos. Si un cliente tiene varias filas, se comparan filas ordenadas por contenido dentro del límite configurado.</p>
+              <table>
+                <thead><tr><th>customerid</th><th>Filas original</th><th>Filas copia</th><th>Columnas con diferencia</th></tr></thead>
+                <tbody><tr><td><code>12462319413</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462321606</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462321947</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462322475</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462322841</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462323085</code></td><td>2</td><td>2</td><td><strong>orderid</strong>: original=<code>066901007</code> · copia=<code>193097647</code><br/><strong>channelidentifier</strong>: original=<code>Evolving</code> · copia=<code>emida</code><br/><strong>producttype</strong>: original=<code>applyLoan</code> · copia=<code>recoveryLoan</code><br/><strong>productname</strong>: original=<code>applyLoan</code> · copia=<code>recoveryLoan</code><br/><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code><br/><strong>purchasetime</strong>: original=<code>2026-04-25 19:54:27.000</code> · copia=<code>2026-04-25 14:52:46.000</code><br/><strong>purchaseexpirydate</strong>: original=<code>2026-04-25 19:54:27.000</code> · copia=<code>2026-04-25 14:52:46.000</code><br/><strong>createtimestamp</strong>: original=<code>2026-04-25 19:54:27.000</code> · copia=<code>2026-04-25 14:52:46.000</code><br/><strong>runtimestamp</strong>: original=<code>2026-04-25 19:43:09.000</code> · copia=<code>2026-04-25 14:41:29.000</code><br/><strong>runid</strong>: original=<code>ec9f6101-c377-4812-8a1a-26137ef1b31e</code> · copia=<code>74d9cfcf-71e8-4d52-b631-569125132c06</code><br/><strong>ins_dt</strong>: original=<code>2026-04-25 19:54:27.000</code> · copia=<code>2026-04-25 14:52:46.000</code><br/><strong>ins_db_dttm</strong>: original=<code>2026-04-25 19:54:27.765</code> · copia=<code>2026-04-25 14:52:46.792</code></td></tr><tr><td><code>12462323901</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462324019</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462324762</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462324805</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462324960</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462325317</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462325752</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462325808</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326184</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326278</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326319</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326437</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326748</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462326982</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462328438</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462329369</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462329811</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462332590</code></td><td>2</td><td>2</td><td><strong>orderid</strong>: original=<code>039964978</code> · copia=<code>13198</code><br/><strong>channelidentifier</strong>: original=<code>Evolving</code> · copia=<code>USSD</code><br/><strong>producttype</strong>: original=<code>applyLoan</code> · copia=<code>XSmallBundle</code><br/><strong>productname</strong>: original=<code>applyLoan</code> · copia=<code>XSmallBundle</code><br/><strong>productdetail</strong>: original=<code>0</code> · copia=<code>1524.0</code><br/><strong>purchasetime</strong>: original=<code>2026-04-25 20:40:26.000</code> · copia=<code>2026-04-25 20:41:34.000</code><br/><strong>purchaseamount</strong>: original=<code>11.00</code> · copia=<code>9.00</code><br/><strong>purchaseexpirydate</strong>: original=<code>2026-04-25 20:40:26.000</code> · copia=<code>2026-04-26 20:41:34.000</code><br/><strong>createtimestamp</strong>: original=<code>2026-04-25 20:40:26.000</code> · copia=<code>2026-04-25 20:41:34.000</code><br/><strong>runtimestamp</strong>: original=<code>2026-04-25 20:29:08.000</code> · copia=<code>2026-04-25 20:30:16.000</code><br/><strong>runid</strong>: original=<code>f4e183ab-7f90-4afd-a2f7-5d153cb4d143</code> · copia=<code>f137041f-6d33-4f09-9bf2-a0f16c48c4d9</code><br/><strong>ins_dt</strong>: original=<code>2026-04-25 20:40:27.000</code> · copia=<code>2026-04-25 20:41:34.000</code><br/><strong>ins_db_dttm</strong>: original=<code>2026-04-25 20:40:27.099</code> · copia=<code>2026-04-25 20:41:34.422</code></td></tr><tr><td><code>12462350150</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350239</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350255</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350449</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350761</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350779</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462350850</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462351030</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462351476</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462351495</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462351539</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352045</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352081</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352175</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352281</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352283</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462352760</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462353356</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462353456</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462353694</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462353912</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462354463</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462354622</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462354665</code></td><td>2</td><td>2</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462354982</code></td><td>1</td><td>1</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr><tr><td><code>12462355229</code></td><td>3</td><td>3</td><td><strong>productdetail</strong>: original=<code>0</code> · copia=<code>0.0</code></td></tr></tbody>
+              </table>
+            </div>
+            
+
+  <footer>Script compare_dna_csv.py — comparación por filas parseadas (módulo csv) y huella SHA-256 por fila.</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Clon antiguo del mismo repo (evita .git anidado)
+Comparaci-n-csv-dna-eventos/

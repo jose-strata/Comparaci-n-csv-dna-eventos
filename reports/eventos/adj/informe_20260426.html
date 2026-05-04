@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Informe comparación DNA CSV</title>
+  <style>
+    :root { --ok:#0d7d4d; --bad:#b42318; --muted:#5c5c5c; --bg:#f6f7fb; --card:#fff; }
+    body { font-family: system-ui, Segoe UI, Roboto, sans-serif; background: var(--bg); color:#1a1a1a; margin:0; padding:24px; }
+    h1 { font-size:1.35rem; margin:0 0 8px; }
+    .sub { color: var(--muted); font-size:0.95rem; margin-bottom:24px; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+    .card { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+    .ok { background:#d1fae5; color: var(--ok); }
+    .bad { background:#fee4e2; color: var(--bad); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:8px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e8e8ef; vertical-align:top; }
+    th { background:#f0f2fa; font-weight:600; }
+    code { font-size:0.82rem; background:#eef1f8; padding:2px 6px; border-radius:4px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size:0.78rem; white-space:pre-wrap; word-break:break-all; }
+    .progress-wrap { margin-top:12px; height:28px; overflow:hidden; border-radius:999px; background:#fee4e2; display:flex; border:1px solid #e8e8ef; }
+    .progress-ok { background:#12b76a; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; min-width:0; transition:width .2s ease; }
+    .progress-bad { background:#f04438; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; min-width:0; }
+    .legend { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; font-size:.9rem; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:999px; margin-right:6px; }
+    footer { margin-top:28px; font-size:0.8rem; color:var(--muted); }
+    </style>
+</head>
+<body>
+  <h1>Informe de comparación DNA (CSV)</h1>
+  <p class="sub">Generado: 2026-04-30T17:16:15 · <span class="badge ok">COINCIDEN</span></p>
+  <p class="sub">Original (referencia): <code>db-analytics-prod-lf.dna_prepaid_cwc</code><br/>
+     Copia a validar: <code>strata_dw.final_dna_correct_types</code></p>
+  <p class="sub">Archivos:<br/>Original: <code>C:\Users\Usuario\Desktop\Dna-csv-comparacion\cwc_ev_adjustment_20260426.csv</code><br/>Copia: <code>C:\Users\Usuario\Desktop\Dna-csv-comparacion\final_adjustment_20260426.csv</code></p>
+  <p class="sub">Columnas excluidas de la comparación: <code>month, orderid, productdetail</code></p><p class="sub">Comparación por clave: <code>customerid</code></p>
+
+  
+    <div class="grid">
+      <div class="card"><strong>Filas de datos</strong><br/>Original: <code>102,099</code><br/>Copia: <code>102,099</code><br/><span class="sub">Clientes únicos (distintos customerid): original 60,301 · copia 60,301</span></div>
+      <div class="card"><strong>Cabeceras</strong><br/>Iguales</div>
+      <div class="card"><strong>Modo</strong><br/><code>por_clave</code><br/><span class="sub">Por cliente (<code>customerid</code>): mismas filas por ID en ambos archivos (orden de filas irrelevante).</span></div>
+    </div>
+    
+  
+    <div class="card" style="margin-top:16px">
+      <h2 style="margin-top:0">Coincidencia</h2>
+      <p class="sub">Base del grafico: 60,301 clientes (customerid). Coinciden: <strong>60,301</strong> (100.00%). No coinciden: <strong>0</strong> (0.00%).</p>
+      <div class="progress-wrap" aria-label="Porcentaje de coincidencia">
+        <div class="progress-ok" style="width:100.0000%">100.0%</div>
+        <div class="progress-bad" style="width:0.0000%">0.0%</div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:#12b76a"></span>Coincidencia</span>
+        <span><span class="dot" style="background:#f04438"></span>No coincidencia</span>
+      </div>
+    </div>
+    
+  
+    <div class="card" style="margin-top:16px">
+      <strong>Filas con distinto número de columnas que la cabecera</strong><br/>
+      Original: <code>0</code> ·
+      Copia: <code>0</code>
+    </div>
+    
+  
+  
+        <h2>Por columna clave (cliente)</h2>
+        <div class="card">
+          <p>Clientes solo en original: <strong>0</strong></p>
+          <p>Clientes solo en copia: <strong>0</strong></p>
+          <p>Clientes en ambos pero distintos datos (multiset de filas): <strong>0</strong></p>
+          <p class="sub">Muestras (máx. 200 IDs cada lista):</p>
+          <p class="mono">Solo original: —</p>
+          <p class="mono">Solo copia: —</p>
+          <p class="mono">Mismo ID, datos distintos: —</p>
+        </div>
+        
+
+  <footer>Script compare_dna_csv.py — comparación por filas parseadas (módulo csv) y huella SHA-256 por fila.</footer>
+</body>
+</html>
